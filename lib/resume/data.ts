@@ -15,7 +15,7 @@ const defaultResume: ResumeData = {
     website: null,
   },
   summary:
-    "Full-stack developer with over four years building production web products in React/TypeScript with Python (FastAPI), Node.js, and Go backends. Works AI-natively: a coding agent (Claude Code / Codex) is part of every task, from writing the spec and context up front, to reviewing and verifying every diff, debugging what the agent gets wrong, and keeping project agent instructions current. Has built product features on top of LLM APIs, including a no-code AI agent platform with MCP context management, tool calling, and RAG over multiple vector stores. Comfortable owning a feature end to end: schema, API, UI, tests, Docker and AWS deployment. Experience coordinating a small team and based in Da Nang.",
+    "Full-stack developer with 4+ years of experience building React and TypeScript applications and Node.js (NestJS, Express) and Python (FastAPI) backends. Built Academy Assistant, a document knowledge base with semantic search and question answering using retrieval-augmented generation (RAG). Experience taking applications from API and UI development through AWS deployment, with hands-on work in backend performance, caching, background jobs, and service monitoring.",
   education: [
     {
       institution: "Peter the Great St. Petersburg Polytechnic University",
@@ -38,7 +38,7 @@ const defaultResume: ResumeData = {
       endDate: "Feb 2026",
       achievements: [
         "Built a production no-code AI agent platform (React, NestJS, FastAPI) that lets non-developers assemble, configure, and deploy LLM agents, with MCP-based context management, dynamic prompting, and tool/function calling on top of LLM APIs.",
-        "Designed the RAG pipeline end to end (ingestion, chunking, embedding, indexing, hybrid retrieval) and integrated FAISS, Pinecone, and Weaviate so users can pick a vector backend and embedding model per use case to balance cost and latency.",
+        "Built a document knowledge base for user-configured agents, covering document ingestion, chunking, embedding, indexing, and hybrid retrieval for question answering.",
         "Hardened the platform for production: Auth0 authentication with RBAC, Redis caching and Pub/Sub for real-time updates, RabbitMQ pipelines for asynchronous processing.",
         "Delivered a no-code AI training workflow with reusable templates and predefined training scripts, standardised pipeline config via MCP, and Grafana monitoring of training runs.",
         "Shipped features with coding agents daily: wrote the spec and context first, split work into verifiable steps, reviewed every generated diff, and fixed agent-introduced bugs before merge.",
@@ -96,14 +96,15 @@ const defaultResume: ResumeData = {
     },
     {
       category: "Backend",
-      items: ["FastAPI", "Pydantic", "NestJS", "Express", "Django", "Spring Boot", "REST", "Microservices", "API Gateway"],
+      items: ["Node.js (NestJS, Express)", "FastAPI", "Pydantic", "Django", "Spring Boot", "REST APIs", "API performance tuning", "Microservices", "API Gateway"],
     },
     {
-      category: "AI / LLM",
+      category: "AI Knowledge Base & LLMs",
       items: [
+        "Document ingestion, chunking, and indexing",
+        "Semantic search and document Q&A (RAG)",
         "LLM API product features (agents, tool calling, MCP)",
         "LangChain",
-        "RAG",
         "Vector search (FAISS, Pinecone, Weaviate)",
         "Embeddings",
         "Ollama",
@@ -113,25 +114,44 @@ const defaultResume: ResumeData = {
       ],
     },
     { category: "Data", items: ["PostgreSQL (schema design, migrations, query optimisation)", "MySQL", "MongoDB", "Redis", "RabbitMQ"] },
+    { category: "AWS", items: ["Application deployment", "Amazon EC2", "Amazon S3"] },
     {
-      category: "Infra & Security",
-      items: ["AWS", "Google Cloud", "Docker", "Grafana", "JWT", "OAuth2", "RBAC", "Auth0", "OpenFGA"],
+      category: "Deployment & Operations",
+      items: ["Docker", "Google Cloud", "Service monitoring with Grafana", "Redis caching and Pub/Sub", "RabbitMQ background jobs", "Troubleshooting and maintenance"],
     },
+    { category: "Security", items: ["JWT", "OAuth2", "RBAC", "Auth0", "OpenFGA"] },
     { category: "Practices", items: ["Git and merge-request review", "Automated tests", "System design", "Design notes and specs in English"] },
     { category: "English", items: ["Upper-intermediate: writes specs, design notes, and review comments in English daily"] },
   ],
   projects: [
     {
-      title: "AIxBlock – No-code AI Agents",
-      role: "React, NestJS, FastAPI, Auth0, Redis, RabbitMQ, LangChain, MCP, VectorDB, coding agents",
+      title: "Academy Assistant",
+      role: "React, shadcn/ui, FastAPI, Ollama, LangChain, RAG, Vector Database",
       achievements: [
-        "Designed and developed a production-grade platform for building and deploying AI agents without coding, with React interfaces and NestJS/FastAPI services.",
-        "Built the RAG pipeline from document ingestion and preprocessing through chunking, embedding, indexing, and hybrid retrieval.",
-        "Integrated FAISS, Pinecone, and Weaviate, allowing users to select vector storage and embedding models for their use cases.",
-        "Developed configurable agents on top of LLM APIs with MCP context management, dynamic prompts, and tool/function calling.",
-        "Integrated Auth0 authentication and role-based access control, Redis caching and Pub/Sub, and RabbitMQ asynchronous processing pipelines.",
-        "Worked with Claude Code / Codex daily: mapped the existing NestJS/FastAPI codebase with the agent, wrote a short spec per feature as agent context, ran independent tasks (API, UI, tests) in parallel sessions, and read every diff before merge.",
-        "Caught and fixed agent-introduced issues before they shipped, including incorrect retrieval logic and missing auth checks, and fed the lessons back into the project's agent instructions.",
+        "Built a document knowledge base that ingests, chunks, and indexes documents in a vector database so users can search by meaning and ask questions about the content.",
+        "Built FastAPI endpoints for the React chat interface, connecting document retrieval and local Ollama inference to serve answers grounded in relevant passages.",
+        "Tuned local model inference to keep responses responsive within resource limits, and debugged and maintained the FastAPI backend and retrieval pipeline.",
+      ],
+    },
+    {
+      title: "AIxBlock – No-code AI Agents",
+      role: "React, Node.js (NestJS), FastAPI, Auth0, Redis, RabbitMQ, LangChain, MCP, VectorDB, Claude Code / Codex",
+      achievements: [
+        "Built React interfaces and Node.js (NestJS) and FastAPI services that let users configure and deploy AI agents with their own document collections.",
+        "Built the document ingestion and indexing pipeline with hybrid retrieval for document Q&A. Integrated FAISS, Pinecone, and Weaviate so users could select a vector store and embedding model for each use case.",
+        "Implemented configurable prompts, MCP context management, and tool calling on top of LLM APIs.",
+        "Integrated Auth0 and role-based access control, used Redis for caching and live updates, and moved background processing to RabbitMQ to keep it off the API request path.",
+        "Used Claude Code and Codex to plan and implement API and UI changes, write tests, and debug issues. Reviewed and verified changes before merge.",
+      ],
+    },
+    {
+      title: "AIxBlock – No-code AI Training Workflows",
+      role: "React, FastAPI, Auth0, MCP, Redis, LangChain, LLM, Grafana, Claude Code / Codex",
+      achievements: [
+        "Built reusable templates, training scripts, and FastAPI services so non-technical users could configure and run model training from the web application.",
+        "Integrated LangChain and LLMs into the training pipelines, standardized workflow configuration through MCP, and managed access with Auth0 and role-based permissions.",
+        "Used Grafana to monitor running workflows and service performance and to help diagnose training failures.",
+        "Used coding agents to implement templates and API endpoints, write unit tests, and debug pipeline failures. Reviewed changes and verified workflow behavior against training runs before merge.",
       ],
     },
     {
@@ -144,33 +164,13 @@ const defaultResume: ResumeData = {
       ],
     },
     {
-      title: "AIxBlock – No-code AI Training Workflows",
-      role: "React, FastAPI, Auth0, MCP, Redis, LangChain, LLM, Grafana, Claude Code / Codex",
-      achievements: [
-        "Built configurable workflow templates and predefined scripts enabling non-technical users to train and experiment with AI models.",
-        "Implemented FastAPI services for AI workflows and training, and integrated LangChain and LLMs into configurable pipelines.",
-        "Integrated Auth0 authentication and role-based access control, and standardized pipeline configuration and context handling through MCP.",
-        "Monitored system performance and training workflows with Grafana.",
-        "Used coding agents to scaffold the training-script templates and FastAPI endpoints from written specs, generate unit tests, and debug pipeline failures; verified each change against real training runs before merge.",
-      ],
-    },
-    {
-      title: "Virtual Assistant with Lightweight LLM (RAG-based System)",
-      role: "Ollama, React, shadcn/ui, FastAPI, LangChain, RAG, VectorDB",
-      achievements: [
-        "Developed a virtual assistant using local language models, with FastAPI backend APIs and a React/shadcn interface.",
-        "Implemented an end-to-end RAG pipeline and integrated a vector database for semantic search.",
-        "Optimized inference for low latency and resource efficiency, and handled performance tuning, debugging, and maintenance.",
-      ],
-    },
-    {
       title: "Social Finance – Financial Investment Platform",
       role: "Go (Golang), Next.js, Web3.js, MongoDB, JWT, AWS",
       achievements: [
         "Analyzed investment-platform requirements and designed the database structure.",
         "Built and maintained the Next.js website and designed, implemented, and maintained backend services in Go.",
         "Integrated a cryptocurrency payment gateway into the platform.",
-        "Debugged and maintained application code and deployed the system on AWS.",
+        "Deployed the investment platform on AWS and maintained the application code.",
       ],
     },
     {
@@ -187,7 +187,7 @@ const defaultResume: ResumeData = {
       achievements: [
         "Analyzed requirements and implemented the Next.js application and NestJS backend services.",
         "Implemented document-access authorization with OpenFGA and integrated single sign-on.",
-        "Wrote unit tests, debugged and maintained application code, and deployed the system on AWS.",
+        "Deployed the document sharing application on AWS, wrote unit tests, and debugged application issues.",
       ],
     },
     {
